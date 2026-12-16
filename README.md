@@ -1,4 +1,4 @@
-# New Generation AI
+﻿# New Generation AI
 
 A starter full-stack AI assistant project with:
 - React + Vite frontend
@@ -32,7 +32,7 @@ From the `backend` folder:
 ```bash
 mvn spring-boot:run
 ```
-Backend: http://localhost:8080
+Local Backend: http://127.0.0.1:8080
 
 ## 4. Start the frontend
 From the `frontend` folder:
@@ -40,10 +40,12 @@ From the `frontend` folder:
 npm install
 npm run dev -- --port 5174 --strictPort
 ```
-Frontend: http://localhost:5174
+Local Frontend: http://127.0.0.1:5174
 
 ## Notes
 - If `GEMINI_API_KEY` is missing, the backend returns a clear setup message rather than pretending to generate an AI answer.
 - CSV analysis runs in the browser for a lightweight demo; it does not upload your CSV to the server.
 - Voice features depend on browser support and microphone permission.
 - This is a development starter, not a production deployment. Add authentication, rate limiting, stronger validation, and secret management before public deployment.
+
+
