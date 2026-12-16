@@ -38,7 +38,7 @@ Backend: http://localhost:8080
 From the `frontend` folder:
 ```bash
 npm install
-npm run dev
+npm run dev -- --port 5174 --strictPort
 ```
 Frontend: http://localhost:5174
 
