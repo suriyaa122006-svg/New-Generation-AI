@@ -22,13 +22,9 @@ public class UploadedDataset {
 
     @Column(name = "column_count", nullable = false)
     private int columnCount;
-
-    @Lob
-    @Column(name = "columns_json", nullable = false, columnDefinition = "LONGTEXT")
+    @Column(name = "columns_json", nullable = false, columnDefinition = "TEXT")
     private String columnsJson;
-
-    @Lob
-    @Column(name = "summary_text", columnDefinition = "LONGTEXT")
+    @Column(name = "summary_text", columnDefinition = "TEXT")
     private String summaryText;
 
     @Column(name = "created_at", nullable = false, updatable = false)
@@ -58,3 +54,4 @@ public class UploadedDataset {
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
 }
+

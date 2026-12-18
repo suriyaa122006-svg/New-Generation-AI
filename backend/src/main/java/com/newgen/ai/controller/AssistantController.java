@@ -46,20 +46,17 @@ public class AssistantController {
     public Map<String, Object> health() {
         boolean dbConnected = false;
         String dbVersion = "unavailable";
+
         try {
-            dbVersion = jdbcTemplate.queryForObject("SELECT VERSION()", String.class);
+            jdbcTemplate.queryForObject("SELECT 1", Integer.class);
             dbConnected = true;
-        } catch (Exception mysqlEx) {
-            try {
-                jdbcTemplate.queryForObject("SELECT 1", Integer.class);
-                dbConnected = true;
-                dbVersion = "H2 (embedded)";
-            } catch (Exception ignored) {
-            }
+            dbVersion = "Connected";
+        } catch (Exception ignored) {
         }
 
         ModelsResponse models = llmRouterService.getModelsOverview();
-        long configuredProviders = models.providers().stream().filter(ModelsResponse.ProviderStatusDto::configured).count();
+        long configuredProviders = models.providers().stream()
+                .filter(ModelsResponse.ProviderStatusDto::configured).count();
 
         Map<String, Object> res = new LinkedHashMap<>();
         res.put("status", dbConnected ? "ok" : "degraded");
@@ -154,3 +151,4 @@ public class AssistantController {
         return csvAnalysisService.analyzeWithAi(request);
     }
 }
+

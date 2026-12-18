@@ -20,9 +20,7 @@ public class ChatMessage {
 
     @Column(nullable = false, length = 20)
     private String role;
-
-    @Lob
-    @Column(nullable = false, columnDefinition = "LONGTEXT")
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String content;
 
     @Column(length = 40)
@@ -58,3 +56,5 @@ public class ChatMessage {
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
 }
+
+
